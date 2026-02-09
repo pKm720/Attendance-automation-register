@@ -3,6 +3,7 @@ import "./AttendanceSheet.css";
 
 const CLASS_ID = "6985056ebc0500f76c5309b0"; // replace later
 const DATE = "2026-02-05";
+const API_URL = process.env.REACT_APP_API_URL || "http://localhost:5000";
 
 function AttendanceSheet() {
   const [attendance, setAttendance] = useState(null);
@@ -19,7 +20,7 @@ function AttendanceSheet() {
 
   useEffect(() => {
     authfetch(
-      `http://localhost:5000/attendance/class/${CLASS_ID}?date=${DATE}`
+      `${API_URL}/attendance/class/${CLASS_ID}?date=${DATE}`
     )
     
       .then(res => res.json())
@@ -39,7 +40,7 @@ function AttendanceSheet() {
     const toggleAttendance = async (studentId, period, currentStatus) => {
     const newStatus = currentStatus === "P" ? "A" : "P";
 
-    await authfetch("http://localhost:5000/attendance/update", {
+    await authfetch(`${API_URL}/attendance/update`, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
