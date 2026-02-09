@@ -1,10 +1,16 @@
+import { useState } from "react";
 import AttendanceSheet from "./AttendanceSheet";
+import Login from "./Login";
 
 function App() {
-  return (
-    <div>
-      <AttendanceSheet />
-    </div>
+  const [loggedIn, setLoggedIn] = useState(
+    !!localStorage.getItem("token")
+  );
+
+  return loggedIn ? (
+    <AttendanceSheet />
+  ) : (
+    <Login onLogin={() => setLoggedIn(true)} />
   );
 }
 

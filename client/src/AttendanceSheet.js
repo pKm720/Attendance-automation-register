@@ -6,13 +6,25 @@ const DATE = "2026-02-05";
 
 function AttendanceSheet() {
   const [attendance, setAttendance] = useState(null);
+  const authfetch = (url, options = {}) => {
+  return fetch(url, {
+    ...options,
+    headers: {
+      ...(options.headers || {}),
+      Authorization: `Bearer ${localStorage.getItem("token")}`
+    }
+  });
+};
+
 
   useEffect(() => {
-    fetch(
+    authfetch(
       `http://localhost:5000/attendance/class/${CLASS_ID}?date=${DATE}`
     )
+    
       .then(res => res.json())
-      .then(data => setAttendance(data));
+      .then(data => setAttendance(data))
+      .catch(err => console.error(err));
   }, []);
 
   if (!attendance || !attendance.periods) {
@@ -27,7 +39,7 @@ function AttendanceSheet() {
     const toggleAttendance = async (studentId, period, currentStatus) => {
     const newStatus = currentStatus === "P" ? "A" : "P";
 
-    await fetch("http://localhost:5000/attendance/update", {
+    await authfetch("http://localhost:5000/attendance/update", {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -76,7 +88,31 @@ function AttendanceSheet() {
 
   return (
     <div>
+      <div style={{ display: "flex", justifyContent: "space-between" }}>
+  <div>
+    <strong>
+      {JSON.parse(localStorage.getItem("teacher"))?.name}
+    </strong>
+  </div>
+
+  
+</div>
+
       <h2>Attendance Sheet</h2>
+      <button
+  onClick={() => {
+    localStorage.removeItem("token");
+    localStorage.removeItem("teacher");
+    window.location.reload();
+  }}
+  style={{
+    float: "right",
+    marginBottom: "10px",
+    fontWeight: "bold"
+  }}
+>
+  Logout
+</button>
 
       <table border="1" cellPadding="8">
         <thead>

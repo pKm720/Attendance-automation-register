@@ -7,8 +7,11 @@ const {
   updateAttendanceCell
 } = require("../controllers/attendanceController");
 
-router.post("/mark", markAttendance);
-router.get("/class/:classId", getAttendanceByClassAndDate);
-router.put("/update", updateAttendanceCell);
+const auth = require("../middleware/authMiddleware");
+
+router.post("/mark", auth, markAttendance);
+router.get("/class/:classId", auth, getAttendanceByClassAndDate);
+router.put("/update", auth, updateAttendanceCell);
+
 
 module.exports = router;

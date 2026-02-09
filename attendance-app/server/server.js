@@ -9,6 +9,8 @@ const staffRoutes = require("./routes/staffRoutes");
 const subjectRoutes = require("./routes/subjectRoutes");
 const studentRoutes = require("./routes/studentRoutes");
 const classRoutes = require("./routes/classRoutes");
+const authRoutes = require("./routes/authRoutes");
+
 
 // Load environment variables
 dotenv.config();
@@ -28,6 +30,8 @@ app.use("/staff", staffRoutes);
 app.use("/subject", subjectRoutes);
 app.use("/student", studentRoutes);
 app.use("/class", classRoutes);
+app.use("/auth", authRoutes);
+
 
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {

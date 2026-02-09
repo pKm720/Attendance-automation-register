@@ -1,4 +1,4 @@
-const Staff = require("../models/Staff");
+const Staff = require("../models/staff");
 
 exports.createStaff = async (req, res) => {
   try {

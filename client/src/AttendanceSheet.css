@@ -1,12 +1,77 @@
-table {
+/* Page */
+body {
+  font-family: Arial, sans-serif;
+}
+
+/* Container */
+.table-container {
+  max-height: 70vh;
+  overflow: auto;
+  border: 1px solid #ccc;
+}
+
+/* Table */
+.attendance-table {
   border-collapse: collapse;
-  width: 100%;
+  width: max-content;
+  min-width: 100%;
 }
 
-th {
-  background-color: #f0f0f0;
+/* Header */
+.attendance-table th {
+  position: sticky;
+  top: 0;
+  background-color: #f2f2f2;
+  z-index: 2;
+  border: 1px solid #ccc;
+  padding: 8px;
+  font-weight: bold;
 }
 
-td, th {
+/* Cells */
+.attendance-table td {
+  border: 1px solid #ccc;
+  padding: 6px 10px;
   text-align: center;
+}
+
+/* Sticky first column: Sl No */
+.attendance-table th:nth-child(1),
+.attendance-table td:nth-child(1) {
+  position: sticky;
+  left: 0;
+  background-color: #fafafa;
+  z-index: 1;
+}
+
+/* Sticky second column: USN */
+.attendance-table th:nth-child(2),
+.attendance-table td:nth-child(2) {
+  position: sticky;
+  left: 60px;
+  background-color: #fafafa;
+  z-index: 1;
+}
+
+/* Sticky third column: Name */
+.attendance-table th:nth-child(3),
+.attendance-table td:nth-child(3) {
+  position: sticky;
+  left: 180px;
+  background-color: #fafafa;
+  z-index: 1;
+  text-align: left;
+}
+
+/* Attendance cells hover */
+.attendance-table td:hover {
+  background-color: #e8f0fe;
+}
+
+/* Buttons */
+button {
+  padding: 6px 14px;
+  margin-bottom: 50px;
+  font-weight: bold;
+  cursor: pointer;
 }
