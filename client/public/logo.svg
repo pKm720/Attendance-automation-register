@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Background circle -->
+  <circle cx="32" cy="32" r="30" fill="#667eea" opacity="0.2"/>
+  
+  <!-- Clipboard -->
+  <rect x="16" y="12" width="32" height="40" rx="2" fill="none" stroke="#667eea" stroke-width="2"/>
+  
+  <!-- Clipboard clip -->
+  <rect x="24" y="8" width="16" height="6" rx="1" fill="#667eea"/>
+  
+  <!-- Checkmark 1 -->
+  <path d="M 22 28 L 26 32 L 32 24" stroke="#667eea" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  
+  <!-- Checkmark 2 -->
+  <path d="M 22 40 L 26 44 L 32 36" stroke="#667eea" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  
+  <!-- Checkmark 3 -->
+  <path d="M 22 52 L 26 56 L 32 48" stroke="#667eea" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  
+  <!-- Line separators -->
+  <line x1="38" y1="24" x2="48" y2="24" stroke="#667eea" stroke-width="1.5" opacity="0.6"/>
+  <line x1="38" y1="36" x2="48" y2="36" stroke="#667eea" stroke-width="1.5" opacity="0.6"/>
+  <line x1="38" y1="48" x2="48" y2="48" stroke="#667eea" stroke-width="1.5" opacity="0.6"/>
+</svg>

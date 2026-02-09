@@ -87,103 +87,106 @@ function AttendanceSheet() {
 
 
   return (
-    <div>
-      <div style={{ display: "flex", justifyContent: "space-between" }}>
-  <div>
-    <strong>
-      {JSON.parse(localStorage.getItem("teacher"))?.name}
-    </strong>
-  </div>
-
-  
-</div>
-
-      <h2>Attendance Sheet</h2>
-      <button
-  onClick={() => {
-    localStorage.removeItem("token");
-    localStorage.removeItem("teacher");
-    window.location.reload();
-  }}
-  style={{
-    float: "right",
-    marginBottom: "10px",
-    fontWeight: "bold"
-  }}
->
-  Logout
-</button>
-
-      <table border="1" cellPadding="8">
-        <thead>
-          <tr>
-            <th>Sl No</th>
-            <th>USN</th>
-            <th>Name</th>
-            {periods.map(p => (
-              <th key={p}>P{p}</th>
-            ))}
-            <th>Total</th>
-            <th>%</th>
-          </tr>
-        </thead>
-
-        <tbody>
-  {students.map((s, index) => {
-    const stats = calculateAttendance(s.studentId._id);
-
-    return (
-      <tr key={s.studentId._id}>
-        <td>{index + 1}</td>
-        <td>{s.studentId.USN}</td>
-        <td>{s.studentId.name}</td>
-
-        {periods.map(p => {
-          const record = attendance.periods[p].find(
-            r => r.studentId._id === s.studentId._id
-          );
-
-          return (
-            <td
-              key={p}
-              onClick={() =>
-                toggleAttendance(
-                  s.studentId._id,
-                  p,
-                  record.status
-                )
-              }
-              style={{
-                textAlign: "center",
-                cursor: "pointer",
-                fontWeight: "bold",
-                backgroundColor:
-                  record?.status === "P"
-                    ? "#c8f7c5"
-                    : "#f7c5c5"
-              }}
-            >
-              {record?.status}
-            </td>
-          );
-        })}
-
-        <td>{stats.present}/{stats.total}</td>
-        <td
-          style={{
-            fontWeight: "bold",
-            color:
-              stats.percentage < 75 ? "red" : "green"
+    <div className="attendance-wrapper">
+      <header className="attendance-header">
+        <div className="header-left">
+          <h1>📊 Attendance Sheet</h1>
+          <p className="teacher-name">Teacher: <strong>{JSON.parse(localStorage.getItem("teacher"))?.name}</strong></p>
+        </div>
+        <button
+          className="logout-button"
+          onClick={() => {
+            localStorage.removeItem("token");
+            localStorage.removeItem("teacher");
+            window.location.reload();
           }}
         >
-          {stats.percentage}%
-        </td>
-      </tr>
-    );
-  })}
-</tbody>
+          🚪 Logout
+        </button>
+      </header>
 
-      </table>
+      <main className="attendance-main">
+        <div className="table-wrapper">
+          <div className="table-header">
+            <h2>Student Attendance Record</h2>
+            <span className="date-info">{DATE}</span>
+          </div>
+          
+          <div className="table-container">
+            <table className="attendance-table" cellPadding="0">
+              <thead>
+                <tr>
+                  <th>Sl No</th>
+                  <th>USN</th>
+                  <th>Name</th>
+                  {periods.map(p => (
+                    <th key={p}>P{p}</th>
+                  ))}
+                  <th>Total</th>
+                  <th>%</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                {students.map((s, index) => {
+                  const stats = calculateAttendance(s.studentId._id);
+
+                  return (
+                    <tr key={s.studentId._id}>
+                      <td>{index + 1}</td>
+                      <td>{s.studentId.USN}</td>
+                      <td>{s.studentId.name}</td>
+
+                      {periods.map(p => {
+                        const record = attendance.periods[p].find(
+                          r => r.studentId._id === s.studentId._id
+                        );
+
+                        return (
+                          <td
+                            key={p}
+                            onClick={() =>
+                              toggleAttendance(
+                                s.studentId._id,
+                                p,
+                                record.status
+                              )
+                            }
+                            style={{
+                              textAlign: "center",
+                              cursor: "pointer",
+                              fontWeight: "bold",
+                              backgroundColor:
+                                record?.status === "P"
+                                  ? "#c8f7c5"
+                                  : "#f7c5c5"
+                            }}
+                            className="attendance-cell"
+                          >
+                            {record?.status}
+                          </td>
+                        );
+                      })}
+
+                      <td className="total-cell">{stats.present}/{stats.total}</td>
+                      <td
+                        className="percentage-cell"
+                        style={{
+                          fontWeight: "bold",
+                          color:
+                            stats.percentage < 75 ? "red" : "green"
+                        }}
+                      >
+                        {stats.percentage}%
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
     </div>
   );
 }

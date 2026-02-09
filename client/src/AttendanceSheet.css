@@ -1,13 +1,106 @@
-/* Page */
-body {
-  font-family: Arial, sans-serif;
+/* Attendance Wrapper */
+.attendance-wrapper {
+  min-height: 100vh;
+  padding: 20px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+/* Header Styling */
+.attendance-header {
+  background: white;
+  padding: 20px 30px;
+  border-radius: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  animation: slideInFromLeft 0.5s ease-out;
+}
+
+.header-left {
+  flex: 1;
+}
+
+.attendance-header h1 {
+  color: #333;
+  font-size: 24px;
+  margin: 0;
+  font-weight: 600;
+}
+
+.teacher-name {
+  color: #999;
+  font-size: 14px;
+  margin: 8px 0 0 0;
+}
+
+.logout-button {
+  padding: 10px 20px;
+  background: #ff6b6b;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.logout-button:hover {
+  background: #ee5a5a;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(255, 107, 107, 0.3);
+}
+
+/* Attendance Main */
+.attendance-main {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Table Wrapper */
+.table-wrapper {
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  animation: fadeIn 0.6s ease-out;
+}
+
+.table-header {
+  padding: 24px 30px;
+  border-bottom: 2px solid #f0f0f0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.table-header h2 {
+  color: #333;
+  font-size: 22px;
+  margin: 0;
+  font-weight: 600;
+}
+
+.date-info {
+  background: #f5f7ff;
+  color: #667eea;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
 }
 
 /* Container */
 .table-container {
   max-height: 70vh;
   overflow: auto;
-  border: 1px solid #ccc;
+  border-radius: 0;
+  background: white;
+  margin: 0;
+  box-shadow: none;
+  animation: none;
 }
 
 /* Table */
@@ -21,18 +114,26 @@ body {
 .attendance-table th {
   position: sticky;
   top: 0;
-  background-color: #f2f2f2;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
   z-index: 2;
-  border: 1px solid #ccc;
-  padding: 8px;
-  font-weight: bold;
+  border: none;
+  padding: 16px 12px;
+  font-weight: 600;
+  text-align: center;
+  font-size: 14px;
 }
 
 /* Cells */
 .attendance-table td {
-  border: 1px solid #ccc;
-  padding: 6px 10px;
+  border-bottom: 1px solid #e0e0e0;
+  padding: 12px;
   text-align: center;
+  transition: all 0.3s ease;
+}
+
+.attendance-table tbody tr:hover td {
+  background-color: #f5f5f5;
 }
 
 /* Sticky first column: Sl No */
@@ -42,36 +143,110 @@ body {
   left: 0;
   background-color: #fafafa;
   z-index: 1;
+  font-weight: 600;
+  min-width: 50px;
+}
+
+.attendance-table th:nth-child(1) {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
 }
 
 /* Sticky second column: USN */
 .attendance-table th:nth-child(2),
 .attendance-table td:nth-child(2) {
   position: sticky;
-  left: 60px;
+  left: 50px;
   background-color: #fafafa;
   z-index: 1;
+  text-align: left;
+  min-width: 100px;
+}
+
+.attendance-table th:nth-child(2) {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
 }
 
 /* Sticky third column: Name */
 .attendance-table th:nth-child(3),
 .attendance-table td:nth-child(3) {
   position: sticky;
-  left: 180px;
+  left: 150px;
   background-color: #fafafa;
   z-index: 1;
   text-align: left;
+  min-width: 150px;
 }
 
-/* Attendance cells hover */
-.attendance-table td:hover {
-  background-color: #e8f0fe;
+.attendance-table th:nth-child(3) {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+/* Attendance cells */
+.attendance-cell {
+  border-radius: 6px !important;
+  cursor: pointer !important;
+  transition: all 0.3s ease !important;
+}
+
+.attendance-table td[style*="#c8f7c5"] {
+  background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%) !important;
+  color: white;
+  font-weight: 600;
+}
+
+.attendance-table td[style*="#c8f7c5"]:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(132, 250, 176, 0.3);
+}
+
+.attendance-table td[style*="#f7c5c5"] {
+  background: linear-gradient(135deg, #fa8072 0%, #ff6b6b 100%) !important;
+  color: white;
+  font-weight: 600;
+}
+
+.attendance-table td[style*="#f7c5c5"]:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(255, 107, 107, 0.3);
+}
+
+/* Total and Percentage cells */
+.total-cell,
+.percentage-cell {
+  font-weight: 600 !important;
 }
 
 /* Buttons */
 button {
-  padding: 6px 14px;
-  margin-bottom: 50px;
-  font-weight: bold;
+  padding: 12px 24px;
+  margin: 20px;
+  font-weight: 600;
   cursor: pointer;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+/* Loading state */
+h3 {
+  text-align: center;
+  color: #667eea;
+  padding: 40px 20px;
+  font-size: 18px;
 }
