@@ -8,25 +8,32 @@ const API_URL = process.env.REACT_APP_API_URL || "http://localhost:5000";
 function AttendanceSheet() {
   const [attendance, setAttendance] = useState(null);
   const authfetch = (url, options = {}) => {
-  return fetch(url, {
-    ...options,
-    headers: {
-      ...(options.headers || {}),
-      Authorization: `Bearer ${localStorage.getItem("token")}`
-    }
-  });
-};
+    return fetch(url, {
+      ...options,
+      headers: {
+        ...(options.headers || {}),
+        Authorization: `Bearer ${localStorage.getItem("token")}`
+      }
+    });
+  };
 
 
   useEffect(() => {
     authfetch(
       `${API_URL}/attendance/class/${CLASS_ID}?date=${DATE}`
     )
-    
-      .then(res => res.json())
+      .then(res => {
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`);
+        }
+        return res.json();
+      })
       .then(data => setAttendance(data))
-      .catch(err => console.error(err));
+      .catch(err => {
+        console.error("Attendance fetch failed:", err.message);
+      });
   }, []);
+
 
   if (!attendance || !attendance.periods) {
     return <h3>Loading attendance...</h3>;
@@ -37,7 +44,7 @@ function AttendanceSheet() {
   // get student list from first period
   const students = attendance.periods[periods[0]];
 
-    const toggleAttendance = async (studentId, period, currentStatus) => {
+  const toggleAttendance = async (studentId, period, currentStatus) => {
     const newStatus = currentStatus === "P" ? "A" : "P";
 
     await authfetch(`${API_URL}/attendance/update`, {
@@ -65,7 +72,7 @@ function AttendanceSheet() {
       return { ...updated };
     });
   };
-    const calculateAttendance = (studentId) => {
+  const calculateAttendance = (studentId) => {
     let present = 0;
     let total = 0;
 
@@ -112,7 +119,7 @@ function AttendanceSheet() {
             <h2>Student Attendance Record</h2>
             <span className="date-info">{DATE}</span>
           </div>
-          
+
           <div className="table-container">
             <table className="attendance-table" cellPadding="0">
               <thead>
