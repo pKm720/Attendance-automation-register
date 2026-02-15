@@ -34,3 +34,42 @@ exports.updateIAMarks = async (req, res) => {
     res.status(500).json({ error: error.message });
   }
 };
+exports.lockIA = async (req, res) => {
+  try {
+    const { classId } = req.body;
+
+    const classDoc = await Class.findById(classId);
+
+    if (!classDoc) {
+      return res.status(404).json({ message: "Class not found" });
+    }
+
+    classDoc.IA_locked = true;
+    await classDoc.save();
+
+    res.json({ message: "IA locked successfully" });
+
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+};
+exports.unlockIA = async (req, res) => {
+  try {
+    const { classId } = req.body;
+
+    const classDoc = await Class.findById(classId);
+
+    if (!classDoc) {
+      return res.status(404).json({ message: "Class not found" });
+    }
+
+    classDoc.IA_locked = false;
+    await classDoc.save();
+
+    res.json({ message: "IA unlocked successfully" });
+
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+};
+
